@@ -1,0 +1,113 @@
+{
+  "name": "SwipeHarbor: Daily Competitor Ad Digest to Slack",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "days",
+              "daysInterval": 1,
+              "triggerAtHour": 9,
+              "triggerAtMinute": 0
+            }
+          ]
+        }
+      },
+      "id": "schedule-daily-ad-digest",
+      "name": "Daily 09:00 UTC Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [240, 300]
+    },
+    {
+      "parameters": {
+        "operation": "searchAds",
+        "q": "competitor-brand.com",
+        "platform": "all",
+        "format": "all",
+        "sort": "most_seen",
+        "days": "7",
+        "minDays": "all",
+        "minSightings": "2"
+      },
+      "id": "swipeharbor-search-ads",
+      "name": "SwipeHarbor Search Ads",
+      "type": "n8n-nodes-swipeharbor.swipeHarbor",
+      "typeVersion": 1,
+      "position": [500, 300],
+      "credentials": {
+        "swipeHarborApi": {
+          "id": "REPLACE_WITH_CREDENTIAL_ID",
+          "name": "SwipeHarbor API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const payload = $input.first().json;\nconst ads = payload?.data?.items ?? payload?.data?.ads ?? [];\nif (!Array.isArray(ads) || ads.length === 0) {\n  return [{ json: { text: '*SwipeHarbor Daily Digest*: No new ads observed in the last 7 days for this query.' } }];\n}\nconst top = ads.slice(0, 5).map((ad, idx) => {\n  const title = ad.headline || ad.title || ad.advertiser || 'Untitled creative';\n  const platform = ad.platform || 'unknown';\n  const link = ad.foreverLink || ad.url || 'https://swipeharbor.com';\n  return `${idx + 1}. [${platform}] ${title} — ${link}`;\n});\nreturn [{ json: { text: `*SwipeHarbor Daily Competitor Ad Digest*\\n${top.join('\\n')}` } }];"
+      },
+      "id": "format-slack-digest",
+      "name": "Format Top Ads Digest",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [760, 300]
+    },
+    {
+      "parameters": {
+        "resource": "message",
+        "operation": "post",
+        "channel": "#ad-intelligence",
+        "text": "={{$json.text}}"
+      },
+      "id": "post-slack-digest",
+      "name": "Post to Slack",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.2,
+      "position": [1020, 300]
+    }
+  ],
+  "connections": {
+    "Daily 09:00 UTC Trigger": {
+      "main": [
+        [
+          {
+            "node": "SwipeHarbor Search Ads",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "SwipeHarbor Search Ads": {
+      "main": [
+        [
+          {
+            "node": "Format Top Ads Digest",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format Top Ads Digest": {
+      "main": [
+        [
+          {
+            "node": "Post to Slack",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false,
+    "author": "Media Atlas <contact@mediaatl.as>"
+  }
+}

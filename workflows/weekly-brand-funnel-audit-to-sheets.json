@@ -1,0 +1,156 @@
+{
+  "name": "SwipeHarbor: Weekly Brand Funnel Audit to Google Sheets",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "weeks",
+              "weeksInterval": 1,
+              "triggerAtDay": [1],
+              "triggerAtHour": 8,
+              "triggerAtMinute": 0
+            }
+          ]
+        }
+      },
+      "id": "schedule-weekly-funnel-audit",
+      "name": "Weekly Monday 08:00 UTC",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [220, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "return [\n  { json: { domain: 'brand-one.com' } },\n  { json: { domain: 'brand-two.com' } }\n];"
+      },
+      "id": "target-domains",
+      "name": "Tracked Brand Domains",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [440, 300]
+    },
+    {
+      "parameters": {
+        "operation": "domainPulse",
+        "domain": "={{$json.domain}}"
+      },
+      "id": "swipeharbor-domain-pulse",
+      "name": "SwipeHarbor Domain Pulse",
+      "type": "n8n-nodes-swipeharbor.swipeHarbor",
+      "typeVersion": 1,
+      "position": [680, 300]
+    },
+    {
+      "parameters": {
+        "operation": "searchAds",
+        "q": "={{$node['Tracked Brand Domains'].json.domain}}",
+        "platform": "all",
+        "sort": "longest_running",
+        "days": "30"
+      },
+      "id": "swipeharbor-brand-ads",
+      "name": "SwipeHarbor Top Running Ads",
+      "type": "n8n-nodes-swipeharbor.swipeHarbor",
+      "typeVersion": 1,
+      "position": [920, 300],
+      "credentials": {
+        "swipeHarborApi": {
+          "id": "REPLACE_WITH_CREDENTIAL_ID",
+          "name": "SwipeHarbor API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const domain = $node['Tracked Brand Domains'].json.domain;\nconst pulse = $node['SwipeHarbor Domain Pulse'].json;\nconst adsResp = $input.first().json;\nconst topAd = (adsResp?.data?.items ?? adsResp?.data?.ads ?? [])[0] ?? {};\nreturn [{\n  json: {\n    auditedAt: new Date().toISOString(),\n    domain,\n    activeAds: pulse?.activeAds ?? pulse?.totalAds ?? null,\n    topPlatform: topAd.platform ?? '',\n    topHeadline: topAd.headline ?? topAd.title ?? '',\n    funnelAuditUrl: `https://swipeharbor.com/tools/funnel-audit?url=${encodeURIComponent('https://' + domain)}`\n  }\n}];"
+      },
+      "id": "build-sheet-row",
+      "name": "Build Audit Row",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1160, 300]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": "REPLACE_WITH_GOOGLE_SHEET_ID",
+        "sheetName": "Weekly Brand Audits",
+        "columns": {
+          "mappingMode": "autoMapInputData"
+        }
+      },
+      "id": "append-google-sheet",
+      "name": "Append to Google Sheets",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [1400, 300]
+    }
+  ],
+  "connections": {
+    "Weekly Monday 08:00 UTC": {
+      "main": [
+        [
+          {
+            "node": "Tracked Brand Domains",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Tracked Brand Domains": {
+      "main": [
+        [
+          {
+            "node": "SwipeHarbor Domain Pulse",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "SwipeHarbor Domain Pulse": {
+      "main": [
+        [
+          {
+            "node": "SwipeHarbor Top Running Ads",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "SwipeHarbor Top Running Ads": {
+      "main": [
+        [
+          {
+            "node": "Build Audit Row",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Audit Row": {
+      "main": [
+        [
+          {
+            "node": "Append to Google Sheets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false,
+    "author": "Media Atlas <contact@mediaatl.as>"
+  }
+}
