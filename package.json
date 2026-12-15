@@ -1,7 +1,7 @@
 {
   "name": "n8n-nodes-swipeharbor",
   "version": "1.0.0",
-  "description": "n8n community node for SwipeHarbor hosted Ad Intelligence REST API v1 and Domain Pulse (Media Atlas)",
+  "description": "n8n community node for SwipeHarbor 11+-network ad intelligence REST API v1 (incl. MSN Native & Yahoo Native), Spoken Video Ad Transcripts, Funnel Audit & Domain Pulse (Media Atlas)",
   "keywords": [
     "n8n-community-node-package",
     "n8n",

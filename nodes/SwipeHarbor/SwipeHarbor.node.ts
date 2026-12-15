@@ -24,6 +24,8 @@ const PLATFORM_OPTIONS = [
   { name: 'RevContent', value: 'revcontent' },
   { name: 'Outbrain', value: 'outbrain' },
   { name: 'Dianomi', value: 'dianomi' },
+  { name: 'MSN Native', value: 'msn_native' },
+  { name: 'Yahoo Native', value: 'yahoo_native' },
 ];
 
 const SINGLE_PLATFORM_OPTIONS = PLATFORM_OPTIONS.filter((opt) => opt.value !== 'all');
@@ -37,7 +39,7 @@ export class SwipeHarbor implements INodeType {
     version: 1,
     subtitle: '={{$parameter["operation"]}}',
     description:
-      'Thin REST API v1 & Domain Pulse client for SwipeHarbor 9-network ad intelligence (Media Atlas)',
+      'Thin REST API v1 & Domain Pulse client for SwipeHarbor 11+-network ad intelligence (incl. MSN Native & Yahoo Native) (Media Atlas)',
     defaults: {
       name: 'SwipeHarbor',
     },
