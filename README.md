@@ -1,6 +1,6 @@
 # n8n-nodes-swipeharbor
 
-Official thin n8n community node package by **Media Atlas** (`contact@mediaatl.as`) wrapping the hosted **SwipeHarbor** Ad Intelligence REST API v1 (`https://swipeharbor.com/api/v1/*`) and public Domain Pulse (`https://swipeharbor.com/api/public/domain-pulse`) across **11+ ad networks** — **NewsBreak**, **YouTube**, **Rumble** (with timed **Spoken Video Ad Transcripts**), **Taboola**, **Outbrain**, **MGID**, **RevContent**, **MSN Native**, **Yahoo Native**, **SmartNews**, and **Dianomi**, plus **Meta** Social + Native brand tracking (`745,922+` indexed creatives across `1,837` enabled native placements in `13` lanes).
+Official thin n8n community node package by **Media Atlas** (`contact@mediaatl.as`) wrapping the hosted **SwipeHarbor** Ad Intelligence REST API v1 (`https://swipeharbor.com/api/v1/*`) and public Domain Pulse (`https://swipeharbor.com/api/public/domain-pulse`) across **12 live searchable ad networks** — **Meta (Facebook & Instagram)**, **NewsBreak**, **YouTube**, **Rumble** (with timed spoken English video ad transcripts), **Taboola**, **Outbrain**, **MGID**, **RevContent**, **MSN Native**, **Yahoo Native**, **SmartNews**, and **Dianomi** (`825,257+` indexed creatives across `1,837` enabled native placements in `13` lanes).
 
 > **Thin Closed-Source Client Notice:** This MIT-licensed package contains only typed HTTP client wrappers for documented public/authenticated SwipeHarbor endpoints. All ad intelligence data, capture pipelines, and storage remain hosted on SwipeHarbor.
 
@@ -8,7 +8,7 @@ Official thin n8n community node package by **Media Atlas** (`contact@mediaatl.a
 
 | Operation | Endpoint | Auth |
 | --- | --- | --- |
-| `searchAds` | `GET /api/v1/ads/search` (11+ networks incl. `msn_native` & `yahoo_native`) | Bearer / `x-api-key` |
+| `searchAds` | `GET /api/v1/ads/search` (12 live networks incl. `meta`, `msn_native` & `yahoo_native`) | Bearer / `x-api-key` |
 | `getAdEvidence` | `GET /api/v1/ads/evidence` | Bearer / `x-api-key` |
 | `getHeadlineBank` | `GET /api/v1/headlines` | Bearer / `x-api-key` |
 | `getFunnel` | `GET /api/v1/funnels` | Bearer / `x-api-key` |
@@ -38,9 +38,10 @@ Official thin n8n community node package by **Media Atlas** (`contact@mediaatl.a
 
 ## Support & Free Tools
 
-- Hosted MCP Docs (`v1.4.0`, 13 tools): `https://swipeharbor.com/mcp`
-- Live 11+-Network Benchmarks: `https://swipeharbor.com/benchmarks`
-- Free Funnel Audit: `https://swipeharbor.com/tools/funnel-audit`
-- Free Cross-Channel Brand Lookup: `https://swipeharbor.com/brand-ad-lookup`
+- Hosted MCP Docs (`v1.4.1`, 13 tools): `https://swipeharbor.com/mcp`
+- Chrome Extension `v1.8.0` (1-Click Store & Funnel X-Ray): `https://chromewebstore.google.com/detail/swipeharbor-save-ads-and/amhpaiflbdngkpenmdlbdchgkfkfilka` · `https://swipeharbor.com/extensions`
+- Live 12-Network Benchmarks (`825,257+` ads): `https://swipeharbor.com/benchmarks`
+- Free Funnel Audit & `/xray/<domain>` Dossiers: `https://swipeharbor.com/tools/funnel-audit` · `https://swipeharbor.com/brand-ad-lookup`
+- Meta / Facebook Ad Spy & Switch Playbooks: `https://swipeharbor.com/facebook-ad-spy` · `https://swipeharbor.com/switch`
 - OpenAPI Specification: `https://swipeharbor.com/openapi.json`
 - Publisher: Media Atlas (`contact@mediaatl.as`)
